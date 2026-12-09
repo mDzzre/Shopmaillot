@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUCK L’URSSAF — Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: streetwear irrévérencieux, mais fini comme une app Apple
+   IDEA: des plaques de verre liquide posées sur le ciel des bracelets
+   PICTURE: le film et les photos en grand, encadrés de verre dépoli
+   COLOUR and TYPE: ciel bleu, blanc coton, rouge interdiction ; SF Pro (Inter en secours)
+   LAYOUT: barre flottante en pilule, hero arrondi, film, fiche 2 colonnes, panier en verre */
+:root{color-scheme:light dark;
+--bg:light-dark(#eaf3fb,#07101f);--ink:light-dark(#0b0d12,#f3f5f8);--mute:light-dark(#4c5463,#a3abba);
+--g:light-dark(rgba(255,255,255,.46),rgba(28,34,48,.46));--g2:light-dark(rgba(255,255,255,.7),rgba(40,48,66,.62));
+--gb:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.16));--sh:light-dark(rgba(20,50,90,.16),rgba(0,0,0,.45));
+--hl:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.28));--red:#ff3b45;--blue:#0a84ff;
+--sf:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--ink);font:17px/1.5 var(--sf);-webkit-font-smoothing:antialiased;overflow-x:clip;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(40vmax 40vmax at 8% 10%,light-dark(#9fd0ff,#123a7a),transparent 70%),
+ radial-gradient(36vmax 36vmax at 92% 22%,light-dark(#ffd0d3,#5a1020),transparent 70%),
+ radial-gradient(44vmax 44vmax at 70% 95%,light-dark(#bfe3ff,#0d2a5c),transparent 70%),
+ radial-gradient(30vmax 30vmax at 15% 85%,light-dark(#fff,#1a2440),transparent 70%),var(--bg)}
+img,video{display:block;max-width:100%}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.d{font-family:var(--sf);font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ph{font-size:14px;color:var(--mute)}
+.ph b{background:#ffe600;color:#000;padding:0 4px;font-weight:600;border-radius:4px}
+
+/* verre liquide */
+.glass{position:relative;background:var(--g);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
+ border:1px solid var(--gb);border-radius:28px;box-shadow:inset 0 1px 0 var(--hl),inset 0 -1px 1px rgba(255,255,255,.12),0 12px 40px var(--sh)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18));mix-blend-mode:soft-light}
+.glass>*{position:relative}
+
+.ticker{overflow:hidden;white-space:nowrap;font-size:13px;font-weight:600;color:var(--mute);padding-top:10px}
+.ticker div{display:inline-block;animation:tk 34s linear infinite}
+.ticker span{margin:0 18px}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+header{position:sticky;top:10px;z-index:20;padding:10px max(4vw,14px) 0}
+.nav{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;max-width:1240px;margin:0 auto;border-radius:999px}
+.logo{font-size:21px;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nav nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;transition:background .2s}
+.nav nav a:hover{background:var(--g2)}
+.nav nav a[aria-current]{background:var(--ink);color:var(--bg)}
+.cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px 0 16px;border:0;background:var(--ink);color:var(--bg);border-radius:999px;font-weight:700;margin-left:auto}
+.nav nav+.cartbtn{margin-left:0}
+.cartbtn i{font-style:normal;background:var(--red);color:#fff;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:13px}
+
+.hero{position:relative;margin:18px max(4vw,14px) 0;border-radius:36px;overflow:hidden;max-width:1240px}
+@media(min-width:1330px){.hero{margin-inline:auto}}
+.hero img{width:100%;height:min(76vh,700px);object-fit:cover;object-position:60% 30%}
+.hero .txt{position:absolute;left:clamp(12px,3vw,32px);bottom:clamp(12px,3vw,32px);padding:clamp(20px,3vw,34px);max-width:560px;color:#fff;
+ background:rgba(20,24,32,.22);border-color:rgba(255,255,255,.35)}
+.hero h1{font-size:clamp(44px,7vw,84px);margin:0 0 12px}
+.hero p{margin:0 0 20px;max-width:30em;color:rgba(255,255,255,.92)}
+.seal{position:absolute;right:clamp(14px,3vw,32px);top:clamp(14px,3vw,32px);width:clamp(96px,12vw,140px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;font-weight:800;line-height:1.1;transform:rotate(-10deg);background:rgba(255,59,69,.55);border-color:rgba(255,255,255,.5)}
+.seal b{display:block;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em}.seal small{font-size:12px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.btn:hover{transform:scale(1.04)}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 8px 24px rgba(255,59,69,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.ghost{background:var(--g2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gb),inset 0 1px 0 var(--hl);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;max-width:1240px;margin:16px auto 0;padding:0 max(4vw,14px)}
+@media(min-width:1330px){.perks{padding:0}}
+.perks div{padding:18px 20px;border-radius:22px;font-size:15px;color:var(--mute)}
+.perks b{display:block;color:var(--ink);font-size:17px}
+
+.sec-t{font-size:clamp(32px,4.6vw,52px);margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:24px}
+.card{text-decoration:none;display:flex;flex-direction:column;padding:10px;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.card:hover{transform:translateY(-4px)}
+.card .im{aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:var(--g2)}
+.card .im img,.card .im video{width:100%;height:100%;object-fit:cover}
+.card .meta{display:flex;justify-content:space-between;gap:10px;padding:14px 8px 6px;align-items:baseline}
+.card .meta strong{font-size:20px}
+.price{font-weight:700;white-space:nowrap}
+.tag{position:absolute;top:22px;left:22px;z-index:2;background:rgba(255,59,69,.7);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tag.dark{background:rgba(10,12,18,.55)}
+
+/* film */
+.film{padding:10px;border-radius:34px}
+.film .scr{position:relative;border-radius:26px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.film video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 30px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.play:hover{transform:scale(1.08)}
+.play[hidden]{display:none}
+.film-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding:16px 12px 8px}
+.film-cap h2{margin:0;font-size:clamp(24px,3vw,32px)}
+
+/* manifeste bracelets */
+.sky{position:relative;overflow:hidden;border-radius:36px;margin:0 max(4vw,14px);max-width:1240px;color:#fff}
+@media(min-width:1330px){.sky{margin-inline:auto}}
+.sky>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sky .in{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;min-height:560px;padding:clamp(14px,3vw,32px)}
+.sky .glass{padding:clamp(20px,3vw,34px);background:rgba(20,40,80,.22);border-color:rgba(255,255,255,.4)}
+.sky h2{font-size:clamp(36px,5vw,64px);margin:0 0 12px}
+.sky p{margin:0 0 18px;color:rgba(255,255,255,.92)}
+.vinted{justify-self:end;max-width:300px;text-align:left}
+.vinted .d{font-size:26px;margin:4px 0 8px}
+
+/* fiche produit */
+.pp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.gal{padding:10px;display:grid;gap:10px;border-radius:34px}
+.gal .main{aspect-ratio:4/5;overflow:hidden;border-radius:26px}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px}
+.thumbs button{flex:0 0 78px;height:96px;padding:0;border:2px solid transparent;background:none;border-radius:16px;overflow:hidden;scroll-snap-align:start}
+.thumbs button[aria-pressed=true]{border-color:var(--blue)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info{position:sticky;top:96px;padding:clamp(20px,3vw,32px)}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:10px}
+.info h1{font-size:clamp(34px,4.4vw,50px);margin:0 0 10px}
+.info .price{font-size:26px}
+.stars{color:var(--mute);font-size:14px}
+.sz-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px;font-weight:700}
+.linkbtn{background:none;border:0;color:var(--blue);padding:10px 0;font-weight:600}
+.sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:5px;border-radius:20px;background:var(--g2);box-shadow:inset 0 0 0 1px var(--gb)}
+.sizes button{min-height:46px;border:0;background:none;font-weight:700;font-size:16px;border-radius:15px;transition:background .2s}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 4px 14px var(--sh)}
+.sizes button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.hint{min-height:24px;font-size:14px;color:var(--red);font-weight:600;margin-top:8px}
+.buy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:6px}
+.qty{display:flex;border-radius:999px;background:var(--g2);box-shadow:inset 0 0 0 1px var(--gb)}
+.qty button{width:44px;background:none;border:0;font-size:20px}
+.qty output{width:30px;display:grid;place-items:center;font-weight:700}
+details{border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+summary{padding:15px 0;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--mute)}
+details[open] summary::after{content:"–"}
+details p,details ul{margin:0 0 16px;color:var(--mute)}
+.acc{margin-top:24px}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:14px;color:var(--mute);font-weight:600}
+tr.hl td{background:color-mix(in srgb,var(--blue) 14%,transparent);font-weight:700}
+
+.veil{position:fixed;inset:0;background:rgba(5,10,20,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:10px;right:10px;bottom:10px;width:min(430px,calc(100% - 20px));z-index:50;transform:translateX(calc(100% + 20px));transition:transform .45s cubic-bezier(.3,1.25,.4,1);display:flex;flex-direction:column;background:var(--g2)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.dh h2{margin:0;font-size:28px}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--g);box-shadow:inset 0 0 0 1px var(--gb);font-size:22px}
+.db{padding:4px 20px 18px;overflow-y:auto;flex:1}
+.df{padding:18px 20px;display:grid;gap:10px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.ship{font-size:14px;font-weight:600}
+.bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red));border-radius:99px;transition:width .4s}
+.line{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);align-items:center}
+.line img{width:68px;height:84px;object-fit:cover;border-radius:14px}
+.line .qty{width:max-content;margin-top:6px}
+.line .qty button{width:36px;height:36px}
+.rm{background:none;border:0;color:var(--mute);font-size:14px;padding:6px 0;text-decoration:underline}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:700}
+.empty{text-align:center;padding:40px 0}
+.empty .d{font-size:30px;margin:14px 0 6px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);width:min(720px,94vw);max-height:90vh;overflow:auto;z-index:50;opacity:0;pointer-events:none;transition:.3s cubic-bezier(.3,1.3,.4,1);background:var(--g2)}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.how{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin:18px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);padding:14px 22px;font-weight:700;z-index:60;transition:transform .4s cubic-bezier(.3,1.4,.4,1);border-radius:999px;background:var(--g2)}
+.toast.on{transform:translate(-50%,0)}
+
+.co{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.co form{display:grid;gap:14px;padding:clamp(20px,3vw,32px)}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:0;border-radius:14px;background:var(--g2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gb),inset 0 2px 6px var(--sh)}
+.sum{padding:24px;align-self:start}
+
+footer{margin-top:20px}
+footer .glass{padding:clamp(22px,3vw,36px);border-radius:36px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{margin:0 0 10px;font-size:14px;color:var(--mute)}
+footer a{display:block;text-decoration:none;padding:4px 0}
+footer .big{font-size:clamp(40px,10.5vw,150px);line-height:.9;margin:36px 0 0;white-space:nowrap;overflow:hidden;background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 25%,transparent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.news{display:flex;gap:6px;margin-top:12px;max-width:380px;padding:5px;border-radius:999px;background:var(--g2);box-shadow:inset 0 0 0 1px var(--gb)}
+.news input{flex:1;background:none;box-shadow:none;min-height:42px}
+.news button{border:0;background:var(--red);color:#fff;font-weight:700;padding:0 18px;border-radius:999px}
+
+.view{display:none}.view.on{display:block}
+@media(max-width:860px){.pp,.co,.sky .in{grid-template-columns:minmax(0,1fr)}.info{position:static}footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.vinted{justify-self:start}}
+@media(max-width:600px){.nav nav{display:none}.hero img{height:74vh}.hero .txt{right:12px}.how,.f2{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.sky .in{min-height:640px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.drawer,.modal{background:var(--bg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+
+<header>
+  <div class="nav glass">
+    <a class="logo d" href="#accueil"><svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#e3303b" stroke-width="6"/><path d="M9 31 31 9" stroke="#e3303b" stroke-width="6"/></svg>FUCK L’URSSAF</a>
+    <nav aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#produit">Le t-shirt</a>
+      <a href="#accueil" data-scroll="manifeste">Manifeste</a>
+    </nav>
+    <button class="cartbtn" id="openCart" aria-label="Ouvrir le panier">Panier <i id="cnt">0</i></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ ACCUEIL ============ -->
+<section class="view" id="v-accueil">
+  <div class="hero">
+    <img src="img/porte.webp" alt="Modèle portant le t-shirt blanc FUCK L'URSSAF dans un parc en plein été">
+    <div class="seal glass" aria-hidden="true"><div><b>Drop 01</b><small>Stock limité</small></div></div>
+    <div class="txt glass">
+      <h1 class="d">Cotisez<br>au style.</h1>
+      <p>Le t-shirt blanc qui dit tout haut ce que ton expert-comptable pense tout bas. Coton épais, sérigraphie qui tient, zéro formulaire à remplir.</p>
+      <a class="btn red" href="#produit">Je le veux · <span data-price></span></a>
+    </div>
+  </div>
+
+  <div class="perks">
+    <div class="glass"><b>Livraison offerte</b>dès <span data-free></span> d'achat</div>
+    <div class="glass"><b>Retours 30 jours</b>Sans justificatif ni relance</div>
+    <div class="glass"><b>Fabriqué avec amour</b>Imprimé en France, à la main</div>
+    <div class="glass"><b>Paiement sécurisé</b>CB, PayPal, Apple Pay</div>
+  </div>
+
+
+  <section class="band" id="film"><div class="wrap">
+    <div class="film glass">
+      <div class="scr">
+        <video id="filmV" src="vid/film.mp4" poster="vid/film-poster.jpg" preload="metadata" playsinline></video>
+        <button class="play" id="playBtn" aria-label="Lire le film"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button>
+      </div>
+      <div class="film-cap">
+        <h2 class="d">Le film. Une minute, zéro cotisation.</h2>
+        <span class="ph">Stand de limonade, contrôle surprise, course-poursuite. Le son est conseillé.</span>
+      </div>
+    </div>
+  </div></section>
+  <div class="band"><div class="wrap">
+    <h2 class="sec-t d">La collection</h2>
+    <p class="ph">Une pièce aujourd'hui, d'autres arrivent. Pas de redressement prévu.</p>
+    <div class="grid" id="grid"></div>
+  </div></div>
+
+  <section class="sky" id="manifeste">
+    <video src="vid/bracelets.mp4" poster="vid/bracelets-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="in">
+      <div class="glass">
+        <h2 class="d">Fais-toi plaisir.<br>Pas de déclaration.</h2>
+        <p>FUCK L'URSSAF, c'est de la mode pour celles et ceux qui ont déjà tout donné en charges. Un message simple, un panneau rouge, et des pièces blanches qui vont avec tout, surtout avec un jean et un léger ressentiment.</p>
+        <a class="btn" style="background:#fff;color:#000" href="#produit">Voir le t-shirt</a>
+      </div>
+      <div class="glass vinted">
+        <span class="ph" style="color:rgba(255,255,255,.85)">Restock</span>
+        <div class="d">Les bracelets sont de retour</div>
+        <p style="margin:0">Dispo dès maintenant sur Vinted, compte <b>fucklurssaf</b>. Bientôt ici aussi.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px">
+    <img src="img/plat.webp" alt="T-shirt posé à plat, vue de face" style="aspect-ratio:4/5;object-fit:cover;border-radius:28px;width:100%">
+    <img src="img/mesure-largeur.webp" alt="Détail de l'impression" style="aspect-ratio:4/5;object-fit:cover;border-radius:28px;width:100%">
+    <div class="glass" style="display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px">
+      <h2 class="sec-t d">Le détail qui fâche</h2>
+      <p>Impression grand format sur toute la poitrine. Encre noire mate, panneau rouge vif, logo bleu détourné. Lavé 30 fois en test, toujours aussi insolent.</p>
+      <div><a class="btn ghost" href="#produit">Choisir ma taille</a></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ FICHE PRODUIT ============ -->
+<section class="view" id="v-produit">
+  <div class="band"><div class="wrap pp">
+    <div class="gal glass">
+      <div class="main"><img id="mainImg" src="img/plat.webp" alt="T-shirt FUCK L'URSSAF à plat"></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="info glass">
+      <div class="crumb"><a href="#accueil">Accueil</a> / T-shirts</div>
+      <h1 class="d" id="pName"></h1>
+      <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap"><span class="price" data-price></span><span class="stars">Taxes comprises · Livraison calculée au paiement</span></div>
+      <p>T-shirt blanc unisexe, coupe droite légèrement oversize. Sérigraphie « FUCK L'URSSAF » avec panneau d'interdiction sur toute la poitrine.</p>
+
+      <div class="sz-head"><span>Taille : <span id="szLbl">choisis-en une</span></span><button class="linkbtn" id="openGuide">Guide des tailles</button></div>
+      <div class="sizes" id="sizes" role="group" aria-label="Taille"></div>
+      <div class="hint" id="hint" aria-live="polite"></div>
+
+      <div class="buy">
+        <div class="qty"><button aria-label="Moins" data-q="-1">−</button><output id="q">1</output><button aria-label="Plus" data-q="1">+</button></div>
+        <button class="btn red" id="add">Ajouter au panier</button>
+      </div>
+
+      <div class="acc">
+        <details open><summary>Matière et entretien</summary><ul><li>100 % coton, 180 g/m² (à confirmer)</li><li>Lavage 30 °C à l'envers, pas de sèche-linge</li><li>Ne pas repasser sur l'impression</li></ul></details>
+        <details><summary>Livraison et retours</summary><p>Expédié sous 48 h en Colissimo suivi. Livraison offerte dès <span data-free></span>. Retours gratuits sous 30 jours.</p></details>
+        <details><summary>Le message</summary><p>Une blague, un cri du cœur, un hommage à tous les indépendants. Aucun lien avec l'organisme concerné, évidemment.</p></details>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2 class="sec-t d">Tu pourrais aussi aimer</h2>
+    <div class="grid" id="grid2"></div>
+  </div></div>
+</section>
+
+<!-- ============ PAIEMENT ============ -->
+<section class="view" id="v-paiement">
+  <div class="band"><div class="wrap">
+    <h1 class="sec-t d">Dernière étape. Promis, pas de Cerfa.</h1>
+    <div class="co" style="margin-top:24px">
+      <form id="coForm" class="glass">
+        <label>E-mail<input type="email" required autocomplete="email" placeholder="toi@exemple.fr"></label>
+        <div class="f2"><label>Prénom<input required autocomplete="given-name"></label><label>Nom<input required autocomplete="family-name"></label></div>
+        <label>Adresse<input required autocomplete="street-address"></label>
+        <div class="f2"><label>Code postal<input required inputmode="numeric" autocomplete="postal-code"></label><label>Ville<input required autocomplete="address-level2"></label></div>
+        <label>Livraison<select id="shipSel"><option value="0">Colissimo suivi · 2 à 3 jours</option><option value="1">Point relais · 3 à 5 jours</option></select></label>
+        <button class="btn red" type="submit">Payer <span id="payAmt"></span></button>
+        <p class="ph">Maquette : aucun paiement n'est effectué.</p>
+      </form>
+      <aside class="sum glass"><h2 class="d" style="margin:0 0 10px;font-size:28px">Ta commande</h2><div id="sumLines"></div></aside>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-merci">
+  <div class="band"><div class="wrap" style="text-align:center;max-width:640px;padding:60px 0">
+    <svg width="120" height="120" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#e3303b" stroke-width="5"/><path d="M13 20l5 5 9-10" stroke="#e3303b" stroke-width="4" fill="none"/></svg>
+    <h1 class="sec-t d">Commande validée.<br>Aucune majoration de retard.</h1>
+    <p>Tu reçois un e-mail de confirmation dans quelques minutes (dans la vraie version).</p>
+    <a class="btn" href="#accueil">Retour à la boutique</a>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap glass"><div class="cols">
+  <div>
+    <div class="d" style="font-size:28px">FUCK L’URSSAF</div>
+    <p class="ph">Streetwear sans charges sociales émotionnelles.</p>
+    <form class="news" id="news"><input type="email" aria-label="E-mail" placeholder="Ton e-mail pour le drop 02" required><button>OK</button></form>
+  </div>
+  <div><h4>Boutique</h4><a href="#produit">T-shirt</a><a href="#accueil">Bracelets (bientôt)</a><a href="#accueil">Toute la collection</a></div>
+  <div><h4>Aide</h4><a href="#produit">Guide des tailles</a><a href="#produit">Livraison</a><a href="#produit">Retours</a></div>
+  <div><h4>Suivre</h4><a href="https://instagram.com">Instagram</a><a href="https://tiktok.com">TikTok</a><a href="#manifeste" data-scroll="manifeste">Vinted : fucklurssaf</a><a href="#accueil">Mentions légales · CGV</a></div>
+</div>
+</div>
+<div class="d big" aria-hidden="true">FUCK L’URSSAF</div>
+<p class="ph" style="margin-top:14px">Maquette. Nom de marque, prix et textes sont des exemples à remplacer. Marque satirique sans lien avec l'organisme cité.</p>
+</div></footer>
+
+<div class="veil" id="veil"></div>
+
+<aside class="drawer glass" id="cart" aria-label="Panier">
+  <div class="dh"><h2 class="d">Panier</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <div class="db">
+    <div class="ship" id="shipTxt"></div><div class="bar"><i id="shipBar"></i></div>
+    <div id="lines"></div>
+  </div>
+  <div class="df" id="cartFoot">
+    <div class="tot"><span>Sous-total</span><span id="sub"></span></div>
+    <a class="btn red" href="#paiement" id="goPay">Passer commande</a>
+    <button class="btn ghost" data-close>Continuer mes achats</button>
+  </div>
+</aside>
+
+<div class="modal glass" id="guide" role="dialog" aria-modal="true" aria-labelledby="gT">
+  <div class="dh"><h2 class="d" id="gT">Guide des tailles</h2><button class="x" data-close aria-label="Fermer">×</button></div>
+  <div class="db">
+    <p>Mesures du vêtement à plat, en centimètres. Coupe droite, un peu large : prends ta taille habituelle, ou une au-dessus pour un look oversize.</p>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Taille</th><th>Demi-largeur (A)</th><th>Longueur (B)</th><th>Tour de poitrine conseillé</th></tr></thead>
+      <tbody id="sizeRows"></tbody>
+    </table></div>
+    <p class="ph" style="margin-top:8px">Ligne surlignée : la pièce photographiée, mesurée à environ 55 × 74 cm. <b>Les autres tailles sont des valeurs types à remplacer par les vraies mesures.</b></p>
+    <div class="how">
+      <svg viewBox="0 0 150 150" aria-label="Schéma de mesure : A d'une aisselle à l'autre, B de l'épaule au bas"><path d="M45 18 25 26 5 52l18 14 12-10v82h80V56l12 10 18-14-20-26-20-8c-4 10-14 14-30 14S49 28 45 18z" fill="var(--g2)" stroke="currentColor" stroke-width="2"/><path d="M37 60h76" stroke="#e3303b" stroke-width="3"/><text x="75" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#e3303b">A</text><path d="M58 22v116" stroke="#2b8fd6" stroke-width="3"/><text x="66" y="100" font-size="13" font-weight="800" fill="#2b8fd6">B</text></svg>
+      <div><p style="margin:0 0 8px"><b style="color:var(--red)">A · Demi-largeur :</b> d'une aisselle à l'autre, t-shirt bien à plat.</p><p style="margin:0"><b style="color:var(--blue)">B · Longueur :</b> du haut de l'épaule, près du col, jusqu'à l'ourlet du bas.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast glass" id="toast" role="status"></div>
+
+<script>
+{
+/* ===== RÉGLAGES À MODIFIER ===== */
+const BRAND="FUCK L'URSSAF";
+const PRICE=35;            // prix du t-shirt en euros
+const FREE_SHIP=60;        // livraison offerte à partir de
+const SHIP_COST=[4.9,3.9]; // Colissimo, point relais
+const PRODUCTS=[
+ {id:'tee',name:"Le T-shirt blanc",price:PRICE,img:'img/plat.webp',tag:'Drop 01',live:true},
+ {id:'brc',name:"Bracelet panneau",price:19,img:'vid/bracelets-poster.jpg',video:'vid/bracelets.mp4',tag:'Restock · Vinted',live:false}
+];
+const SIZES=[ // [taille, demi-largeur, longueur, poitrine, en stock]
+ ['S',49,70,'88–96',true],['M',52,72,'96–104',true],['L',55,74,'104–112',true],['XL',58,76,'112–120',true],['XXL',61,78,'120–128',false]
+];
+const GALLERY=[['plat.webp','À plat, face'],['porte.webp','Porté'],['mesure-longueur.webp','Longueur'],['mesure-largeur.webp','Impression']];
+/* =============================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+let cart=[], size=null, qty=1;
+try{cart=JSON.parse(localStorage.getItem('ml-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('ml-cart',JSON.stringify(cart))}catch(e){}};
+
+$('#tk').innerHTML=['Livraison offerte dès '+eur(FREE_SHIP),'Drop 01 · stock limité','Zéro cotisation sur ton style','Retours 30 jours','Imprimé en France'].map(t=>`<span>${t}</span><span>✕</span>`).join('').repeat(4);
+document.title=BRAND+' · Boutique';
+$$('[data-price]').forEach(e=>e.textContent=eur(PRICE));
+$$('[data-free]').forEach(e=>e.textContent=eur(FREE_SHIP));
+$('#pName').textContent=PRODUCTS[0].name;
+
+const card=p=>`<a class="card glass" href="${p.live?'#produit':'#manifeste'}" ${p.live?'':'aria-disabled="true"'}>
+  <span class="tag ${p.live?'':'dark'}">${p.tag}</span>
+  <div class="im">${p.video?`<video src="${p.video}" poster="${p.img}" autoplay muted loop playsinline aria-label="${p.name}"></video>`:`<img src="${p.img}" alt="${p.name}" loading="lazy">`}</div>
+  <div class="meta"><strong class="d">${p.name}</strong><span class="price">${eur(p.price)}</span></div></a>`;
+$('#grid').innerHTML=PRODUCTS.map(card).join('');
+$('#grid2').innerHTML=PRODUCTS.slice(1).map(card).join('')+`<div class="card glass" style="justify-content:center;align-items:center;padding:30px;text-align:center;min-height:200px"><strong class="d" style="font-size:26px">Drop 02</strong><span class="ph">Hoodie en préparation. Inscris-toi en bas de page.</span></div>`;
+
+$('#thumbs').innerHTML=GALLERY.map(([f,a],i)=>`<button aria-pressed="${i==0}" data-img="img/${f}" aria-label="${a}"><img src="img/${f}" alt=""></button>`).join('');
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#mainImg').src=b.dataset.img;$('#mainImg').alt=b.getAttribute('aria-label');$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+
+$('#sizes').innerHTML=SIZES.map(([s,,,,ok])=>`<button aria-pressed="false" ${ok?'':'disabled title="Épuisé"'} data-s="${s}">${s}</button>`).join('');
+$('#sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;size=b.dataset.s;$$('#sizes button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#szLbl').textContent=size;$('#hint').textContent=''});
+$('#sizeRows').innerHTML=SIZES.map(([s,w,l,c,ok])=>`<tr class="${s=='L'?'hl':''}"><td>${s}${ok?'':' (épuisé)'}</td><td>${w}</td><td>${l}</td><td>${c}</td></tr>`).join('');
+
+$$('[data-q]').forEach(b=>b.onclick=()=>{qty=Math.max(1,Math.min(9,qty+ +b.dataset.q));$('#q').textContent=qty});
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+$('#add').onclick=()=>{
+  if(!size){$('#hint').textContent='Choisis ta taille d\'abord. Même l\'administration te laisse ce choix.';return}
+  const f=cart.find(l=>l.size==size);f?f.qty+=qty:cart.push({id:'tee',size,qty});
+  save();render();openD('#cart');
+};
+
+function total(){return cart.reduce((s,l)=>s+l.qty*PRICE,0)}
+function render(){
+  const n=cart.reduce((s,l)=>s+l.qty,0), t=total();
+  $('#cnt').textContent=n;
+  const left=FREE_SHIP-t;
+  $('#shipTxt').textContent=left>0?`Plus que ${eur(left)} pour la livraison offerte`:'Livraison offerte. Ça, c\'est une exonération.';
+  $('#shipBar').style.width=Math.min(100,t/FREE_SHIP*100)+'%';
+  $('#lines').innerHTML=cart.length?cart.map((l,i)=>`<div class="line"><img src="img/plat.webp" alt="">
+    <div><b>${PRODUCTS[0].name}</b><div class="ph">Taille ${l.size}</div>
+    <div class="qty"><button data-i="${i}" data-d="-1" aria-label="Moins">−</button><output>${l.qty}</output><button data-i="${i}" data-d="1" aria-label="Plus">+</button></div>
+    <button class="rm" data-rm="${i}">Retirer</button></div><span class="price">${eur(l.qty*PRICE)}</span></div>`).join('')
+    :`<div class="empty"><svg width="70" height="70" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#e3303b" stroke-width="5"/><path d="M9 31 31 9" stroke="#e3303b" stroke-width="5"/></svg><div class="d">Panier vide</div><p class="ph">Pour une fois que rien n'est prélevé.</p><a class="btn" href="#produit" data-close>Voir le t-shirt</a></div>`;
+  $('#cartFoot').style.display=cart.length?'':'none';
+  $('#sub').textContent=eur(t);
+  const sh=t>=FREE_SHIP?0:SHIP_COST[+$('#shipSel').value];
+  $('#sumLines').innerHTML=cart.map(l=>`<div class="tot" style="font-size:16px;font-weight:600;margin:6px 0"><span>${l.qty} × T-shirt (${l.size})</span><span>${eur(l.qty*PRICE)}</span></div>`).join('')
+    +`<div class="tot" style="font-size:16px;font-weight:600;margin:6px 0"><span>Livraison</span><span>${sh?eur(sh):'Offerte'}</span></div><hr style="border:0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)"><div class="tot"><span>Total</span><span>${eur(t+sh)}</span></div>`;
+  $('#payAmt').textContent=eur(t+sh);
+}
+$('#lines').addEventListener('click',e=>{
+  const d=e.target.closest('[data-d]'),r=e.target.closest('[data-rm]');
+  if(d){const l=cart[d.dataset.i];l.qty+= +d.dataset.d;if(l.qty<1)cart.splice(d.dataset.i,1)}
+  if(r)cart.splice(r.dataset.rm,1);
+  if(d||r){save();render()}
+});
+$('#shipSel').onchange=render;
+
+function openD(s){$(s).classList.add('on');$('#veil').classList.add('on')}
+function closeAll(){$$('.drawer,.modal,.veil').forEach(e=>e.classList.remove('on'))}
+$('#openCart').onclick=()=>openD('#cart');
+$('#openGuide').onclick=()=>openD('#guide');
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.id=='veil')closeAll()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeAll()});
+
+const fv=$('#filmV');$('#playBtn').onclick=()=>{fv.controls=true;fv.play().catch(()=>{});$('#playBtn').hidden=true};fv.addEventListener('pause',()=>{if(fv.ended){$('#playBtn').hidden=false;fv.controls=false}});
+$('#coForm').addEventListener('submit',e=>{e.preventDefault();cart=[];save();render();location.hash='merci'});
+$('#news').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('Inscrit·e. On te prévient avant tout le monde.')});
+
+function route(){
+  let v=(location.hash||'#accueil').slice(1),anchor=null;
+  if(!$('#v-'+v)){anchor=document.getElementById(v);v='accueil'}
+  if(v=='paiement'&&!cart.length)v='produit';
+  closeAll();
+  $$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));
+  $$('.nav nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+v&&!a.dataset.scroll));
+  if(anchor)setTimeout(()=>anchor.scrollIntoView(),30);else window.scrollTo(0,0);
+}
+$$('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash!='#accueil')location.hash='accueil';setTimeout(()=>$('#'+a.dataset.scroll).scrollIntoView(),50)}));
+addEventListener('hashchange',route);
+render();route();
+}
+</script>
+</body>
+</html>
